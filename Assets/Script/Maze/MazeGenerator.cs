@@ -23,6 +23,14 @@ public class MazeGenerator : MonoBehaviour
     private MazeCell[,] maze;
     private Stack<MazeCell> cellstack;
 
+    public void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+    }
+
 
     // Start is called before the first frame update
     void Start()
@@ -150,7 +158,7 @@ public class MazeGenerator : MonoBehaviour
         }
     }
 
-    public MazeCell GetWall(int x, int z)
+    public MazeCell GetCell(int x, int z)
     {
         if(x >= 0 && x < width && z >= 0 && z < height)
             return maze[x, z];
